@@ -53,19 +53,19 @@ function Dashboard() {
               </div>
             </motion.div>
 
-            <KpiCards />
+            <section id="section-overview" className="scroll-mt-24"><KpiCards /></section>
 
-            <div className="grid grid-cols-12 gap-5">
+            <section id="section-analytics" className="scroll-mt-24 grid grid-cols-12 gap-5">
               <div className="col-span-12 xl:col-span-5"><RiskTrend /></div>
               <div className="col-span-12 md:col-span-6 xl:col-span-4"><RiskDistribution /></div>
               <div className="col-span-12 md:col-span-6 xl:col-span-3"><DepartmentHeatmap /></div>
-            </div>
+            </section>
 
-            <PrivilegeGraph />
+            <section id="section-graph" className="scroll-mt-24"><PrivilegeGraph /></section>
 
-            <InvestigationTable />
+            <section id="section-investigations" className="scroll-mt-24"><InvestigationTable /></section>
 
-            <Compliance />
+            <section id="section-compliance" className="scroll-mt-24"><Compliance /></section>
 
             <footer className="pt-2 pb-4 text-center text-[11px] text-muted-foreground">
               IdentityGuard AI · Identity Threat Intelligence Platform · v2.4.1
