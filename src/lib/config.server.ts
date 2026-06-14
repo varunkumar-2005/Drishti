@@ -1,4 +1,9 @@
+import path from "node:path";
 import process from "node:process";
+import dotenv from "dotenv";
+
+const envPath = path.resolve(process.cwd(), ".env");
+dotenv.config({ path: envPath });
 
 // Server-only config. The .server.ts suffix prevents Vite from bundling
 // this file into the client — values here never reach the browser.
@@ -22,5 +27,14 @@ export function getServerConfig() {
     // Add server-only values here, e.g.:
     //   databaseUrl: process.env.DATABASE_URL,
     //   stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+  };
+}
+
+export function getGroqConfig() {
+  dotenv.config({ path: envPath });
+
+  return {
+    apiKey: process.env.GROQ_API_KEY?.trim(),
+    model: process.env.GROQ_MODEL?.trim() || "llama-3.1-8b-instant",
   };
 }

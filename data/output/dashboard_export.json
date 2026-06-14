@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "users": 300,
+    "events": 900,
+    "critical_users": 16,
+    "high_users": 34,
+    "medium_users": 88,
+    "low_users": 162
+  },
+  "top_users": [
+    {
+      "user_id": "USR00036",
+      "username": "nicholas.harris",
+      "department": "Marketing",
+      "job_title": "Analyst",
+      "privilege_level": "user",
+      "risk_score": 100.0,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access, high-sensitivity resource concentration, multiple export actions",
+      "recommendation": "validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00083",
+      "username": "ryan.thomas",
+      "department": "Marketing",
+      "job_title": "Executive",
+      "privilege_level": "service-account",
+      "risk_score": 99.41,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access, high-sensitivity resource concentration, multiple export actions",
+      "recommendation": "validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00126",
+      "username": "mark.patel",
+      "department": "Operations",
+      "job_title": "Developer",
+      "privilege_level": "admin",
+      "risk_score": 93.05,
+      "risk_level": "Critical",
+      "narrative": "broad multi-system access, cross-department resource access, multiple export actions",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00027",
+      "username": "pooja.sullivan",
+      "department": "Support",
+      "job_title": "Lead",
+      "privilege_level": "admin",
+      "risk_score": 87.27,
+      "risk_level": "Critical",
+      "narrative": "broad multi-system access, repeated after-hours usage, cross-department resource access",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification"
+    },
+    {
+      "user_id": "USR00295",
+      "username": "james.sun",
+      "department": "Security",
+      "job_title": "Developer",
+      "privilege_level": "service-account",
+      "risk_score": 87.22,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access, high-sensitivity resource concentration",
+      "recommendation": "disable or suspend dormant access; validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00125",
+      "username": "kenneth.verma",
+      "department": "Marketing",
+      "job_title": "Coordinator",
+      "privilege_level": "admin",
+      "risk_score": 85.4,
+      "risk_level": "Critical",
+      "narrative": "broad multi-system access, repeated after-hours usage, cross-department resource access, high-sensitivity resource concentration",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00176",
+      "username": "nisha.sharma",
+      "department": "Finance",
+      "job_title": "Engineer",
+      "privilege_level": "admin",
+      "risk_score": 85.36,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification"
+    },
+    {
+      "user_id": "USR00288",
+      "username": "arjun.dubois",
+      "department": "Marketing",
+      "job_title": "Analyst",
+      "privilege_level": "admin",
+      "risk_score": 84.36,
+      "risk_level": "Critical",
+      "narrative": "broad multi-system access, repeated after-hours usage, cross-department resource access, high-sensitivity resource concentration",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00187",
+      "username": "joshua.miller",
+      "department": "Sales",
+      "job_title": "Coordinator",
+      "privilege_level": "admin",
+      "risk_score": 83.49,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification"
+    },
+    {
+      "user_id": "USR00015",
+      "username": "sophia.white",
+      "department": "Security",
+      "job_title": "Developer",
+      "privilege_level": "admin",
+      "risk_score": 83.35,
+      "risk_level": "Critical",
+      "narrative": "broad multi-system access, cross-department resource access",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification"
+    },
+    {
+      "user_id": "USR00035",
+      "username": "nikhil.rao",
+      "department": "Executive",
+      "job_title": "Lead",
+      "privilege_level": "admin",
+      "risk_score": 82.74,
+      "risk_level": "Critical",
+      "narrative": "stale privileged identity, broad multi-system access, repeated after-hours usage, cross-department resource access, multiple export actions",
+      "recommendation": "disable or suspend dormant access; review privileged entitlements; validate cross-domain business justification; inspect sensitive data movement"
+    },
+    {
+      "user_id": "USR00088",
+      "username": "william.jang",
+      "department": "Engineering",
+      "job_title": "Engineer",
+      "privilege_level": "admin",
+      "risk_score": 82.02,
+      "risk_level": "Critical",
+      "narrative": "repeated after-hours usage, cross-department resource access",
+      "recommendation": "review privileged entitlements; validate cross-domain business justification"
+    }
+  ],
+  "risk_distribution": {
+    "Critical": 16,
+    "High": 34,
+    "Medium": 88,
+    "Low": 162
+  },
+  "monthly_event_trend": [
+    {
+      "month": "2025-04",
+      "event_count": 11
+    },
+    {
+      "month": "2025-05",
+      "event_count": 27
+    },
+    {
+      "month": "2025-06",
+      "event_count": 31
+    },
+    {
+      "month": "2025-07",
+      "event_count": 34
+    },
+    {
+      "month": "2025-08",
+      "event_count": 39
+    },
+    {
+      "month": "2025-09",
+      "event_count": 38
+    },
+    {
+      "month": "2025-10",
+      "event_count": 32
+    },
+    {
+      "month": "2025-11",
+      "event_count": 28
+    },
+    {
+      "month": "2025-12",
+      "event_count": 38
+    },
+    {
+      "month": "2026-01",
+      "event_count": 89
+    },
+    {
+      "month": "2026-02",
+      "event_count": 166
+    },
+    {
+      "month": "2026-03",
+      "event_count": 209
+    },
+    {
+      "month": "2026-04",
+      "event_count": 158
+    }
+  ]
+}

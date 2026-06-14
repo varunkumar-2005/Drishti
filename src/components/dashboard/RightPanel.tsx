@@ -1,17 +1,28 @@
 import { motion } from "framer-motion";
-import { Sparkles, Globe2, Key, Download, Moon, Shuffle, TrendingUp, UserX, ShieldOff, KeyRound, Ticket, MailWarning, AlertTriangle } from "lucide-react";
-import { alerts } from "@/lib/dashboard-data";
+import { Sparkles, Globe2, Key, Download, Moon, Shuffle, TrendingUp, UserX, ShieldOff, KeyRound, Ticket, MailWarning, AlertTriangle, ShieldAlert } from "lucide-react";
+import { alerts, aiSummary, headerStats } from "@/lib/dashboard-data";
 
-const alertIcons: Record<string, any> = { globe: Globe2, key: Key, download: Download, moon: Moon, shuffle: Shuffle, "trending-up": TrendingUp };
+const alertIcons: Record<string, any> = {
+  globe: Globe2,
+  key: Key,
+  download: Download,
+  moon: Moon,
+  shuffle: Shuffle,
+  "trending-up": TrendingUp,
+  "shield-alert": ShieldAlert,
+};
+
 const sevColor = (s: string) => s === "Critical" ? "var(--critical)" : s === "High" ? "var(--high)" : "var(--medium)";
 
 export function RightPanel() {
+  const spotlight = aiSummary.spotlightUser;
+
   return (
     <aside className="w-[380px] shrink-0 h-screen sticky top-0 overflow-y-auto border-l border-border/50 bg-[oklch(0.18_0.025_260_/_55%)] backdrop-blur-xl">
       <div className="p-5 space-y-5">
-        {/* AI Risk Intelligence */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
           className="relative rounded-2xl p-5 overflow-hidden"
           style={{ background: "linear-gradient(135deg, oklch(0.28 0.1 270 / 80%), oklch(0.2 0.05 250 / 90%))", border: "1px solid oklch(0.7 0.18 250 / 30%)" }}
         >
@@ -22,15 +33,15 @@ export function RightPanel() {
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
               <div className="text-[11px] uppercase tracking-[0.14em] font-semibold text-primary">AI Risk Intelligence</div>
-              <span className="ml-auto text-[10px] font-mono text-muted-foreground">89% conf.</span>
+              <span className="ml-auto text-[10px] font-mono text-muted-foreground">{aiSummary.confidence}% conf.</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 mb-3">
               {[
-                { label: "Top Threats Today", value: "47" },
-                { label: "Critical Users", value: "12" },
-                { label: "Sensitive Assets", value: "8" },
-                { label: "Attack Paths", value: "23" },
+                { label: "Top Threats", value: String(aiSummary.topThreats) },
+                { label: "Critical Users", value: String(aiSummary.criticalUsers) },
+                { label: "Sensitive Assets", value: String(aiSummary.sensitiveAssets) },
+                { label: "Attack Paths", value: String(aiSummary.attackPaths) },
               ].map((s) => (
                 <div key={s.label} className="rounded-lg bg-white/[0.04] border border-white/[0.06] px-3 py-2">
                   <div className="font-display text-xl font-bold tabular-nums">{s.value}</div>
@@ -43,8 +54,8 @@ export function RightPanel() {
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-3.5 h-3.5 text-[var(--critical)] mt-0.5 shrink-0" />
                 <div>
-                  <span className="font-semibold">John Smith</span> retains <span className="text-[var(--critical)] font-semibold">Global Administrator</span> access across AWS, Azure and Salesforce despite <span className="font-mono">73 days</span> inactivity.
-                  <div className="text-muted-foreground mt-1">Recommended: disable account & rotate credentials.</div>
+                  <span className="font-semibold">{spotlight.name}</span> is the top-risk identity with a <span className="text-[var(--critical)] font-semibold">{spotlight.level.toLowerCase()}</span> posture score of <span className="font-mono">{spotlight.score}</span>.
+                  <div className="text-muted-foreground mt-1">{spotlight.anomaly}. Recommended: review entitlements, validate business need, then revoke stale access.</div>
                 </div>
               </div>
               <button className="mt-3 w-full h-8 rounded-md text-[12px] font-semibold text-white" style={{ background: "var(--gradient-primary)" }}>
@@ -54,7 +65,6 @@ export function RightPanel() {
           </div>
         </motion.div>
 
-        {/* Recent Alerts */}
         <div className="rounded-2xl glass p-5">
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-display font-semibold text-[14px]">Recent Alerts</h4>
@@ -67,7 +77,8 @@ export function RightPanel() {
               return (
                 <motion.div
                   key={a.id}
-                  initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                   className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-white/[0.03] transition-colors"
                 >
@@ -87,10 +98,9 @@ export function RightPanel() {
           </div>
         </div>
 
-        {/* Remediation */}
         <div className="rounded-2xl glass p-5">
           <h4 className="font-display font-semibold text-[14px] mb-1">Remediation Center</h4>
-          <p className="text-[11px] text-muted-foreground mb-3">One-click actions for the highest-risk identity</p>
+          <p className="text-[11px] text-muted-foreground mb-3">Model-guided actions for the current highest-risk identity</p>
           <div className="grid grid-cols-2 gap-2">
             {[
               { icon: UserX, label: "Disable Account", c: "var(--critical)" },
@@ -110,7 +120,7 @@ export function RightPanel() {
             })}
           </div>
           <div className="mt-3 rounded-lg bg-black/25 border border-white/[0.05] p-2.5 text-[11px] text-muted-foreground">
-            <span className="text-foreground font-semibold">Impact preview:</span> Affects 1 user, revokes 14 entitlements across 3 systems. Reversible within 24h.
+            <span className="text-foreground font-semibold">Impact preview:</span> Affects 1 identity, references {spotlight.systems.length} systems, and is grounded in {headerStats.eventCount.toLocaleString()} events.
           </div>
         </div>
       </div>
