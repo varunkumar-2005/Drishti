@@ -7,16 +7,16 @@ import { useState } from "react";
 import { connectedSystems } from "@/lib/dashboard-data";
 
 const nav = [
-  { icon: LayoutDashboard, label: "Executive Overview", badge: null },
-  { icon: BarChart3, label: "Risk Analytics", badge: null },
-  { icon: Search, label: "Investigations", badge: "32" },
-  { icon: Users, label: "User Intelligence", badge: null },
-  { icon: Network, label: "Privilege Graph", badge: null },
-  { icon: ShieldCheck, label: "Compliance Center", badge: null },
-  { icon: Bell, label: "Alerts", badge: "12" },
-  { icon: Wrench, label: "Remediation Hub", badge: null },
-  { icon: Sparkles, label: "AI Assistant", badge: "AI" },
-  { icon: Settings, label: "Settings", badge: null },
+  { icon: LayoutDashboard, label: "Executive Overview", badge: null, target: "section-overview" },
+  { icon: BarChart3, label: "Risk Analytics", badge: null, target: "section-analytics" },
+  { icon: Search, label: "Investigations", badge: "32", target: "section-investigations" },
+  { icon: Users, label: "User Intelligence", badge: null, target: "section-investigations" },
+  { icon: Network, label: "Privilege Graph", badge: null, target: "section-graph" },
+  { icon: ShieldCheck, label: "Compliance Center", badge: null, target: "section-compliance" },
+  { icon: Bell, label: "Alerts", badge: "12", target: "section-overview" },
+  { icon: Wrench, label: "Remediation Hub", badge: null, target: "section-investigations" },
+  { icon: Sparkles, label: "AI Assistant", badge: "AI", target: "section-overview" },
+  { icon: Settings, label: "Settings", badge: null, target: "section-overview" },
 ];
 
 export function Sidebar() {
