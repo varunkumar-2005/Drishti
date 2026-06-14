@@ -51,7 +51,10 @@ export function Sidebar() {
           return (
             <button
               key={item.label}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i);
+                document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
               className="relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
             >
               {isActive && (
